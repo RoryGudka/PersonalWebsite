@@ -1,38 +1,22 @@
 {
   "name": "personal-website",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "next start"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.975.0",
-    "@aws-sdk/lib-dynamodb": "^3.975.0",
-    "@emotion/react": "^11.11.3",
-    "@emotion/styled": "^11.11.0",
-    "@mui/base": "^5.0.0-beta.36",
-    "@mui/icons-material": "^5.15.10",
-    "@mui/material": "^5.15.5",
-    "amazon-cognito-identity-js": "^6.3.16",
-    "aws-jwt-verify": "^5.1.1",
-    "aws-sdk": "^2.1580.0",
-    "axios": "^1.6.8",
-    "next": "14.1.0",
-    "random": "^4.1.0",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-hot-toast": "^2.4.1",
-    "react-simple-typewriter": "^5.0.1"
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "20.11.19",
-    "@types/react": "18.2.56",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.1.0",
-    "typescript": "5.3.3"
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
   }
 }
