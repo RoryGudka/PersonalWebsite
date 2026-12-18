@@ -6,11 +6,15 @@ import SurfboardTour from "@/components/SurfboardTour";
 import KaiwaShots from "@/components/KaiwaScreens";
 import LockTour from "@/components/LockTour";
 import { education, kaiwa, nimbledesk, person, skills, surfboard } from "@/content/resume";
-import glenfinnan from "@/public/images/glenfinnan.webp";
-import holocron from "@/public/images/holocron.webp";
+import glenfinnan from "@/public/images/glenfinnan-og.jpg";
+import holocron from "@/public/images/holocron-og.png";
+import lexaro from "@/public/images/lexaro-og.png";
 import nimbledeskPc from "@/public/images/nimbledesk-pc.webp";
 import nimbledeskPhone from "@/public/images/nimbledesk-phone.webp";
-import tcgsanctum from "@/public/images/tcgsanctum.webp";
+import tcgsanctum from "@/public/images/tcgsanctum-og.jpg";
+
+// Cards are one column up to 640px, then two columns until the 1240px wrap caps them at 604px.
+const projectSizes = "(max-width: 640px) 94vw, (max-width: 1300px) 46vw, 604px";
 
 function Out({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -26,23 +30,28 @@ const engineering = [
     body: "A C++ host captures the desktop, encodes on the GPU and sends H.265 or H.264 over WebRTC. I built the congestion control, pacing and loss recovery, and patched the NVIDIA, AMD and Intel encoder plugins underneath.",
   },
   {
-    title: "Measured, then changed",
-    body: "A test bench runs the real host and client through twelve simulated networks and reads the delay from barcodes stamped into each frame. It showed my first transport was holding video back, so I replaced it.",
+    title: "Benchmarked frame by frame",
+    body: "A test bench runs the real host and client through twelve simulated networks and times every frame from capture to screen. It showed my first transport was holding video back, so I replaced it, reaching a 21 ms median on a simulated local network.",
   },
   {
     title: "Control that reaches all of Windows",
-    body: "A system service keeps the session alive through admin prompts and the sign-in screen. Virtual monitors match the size of your device, and virtual controllers pass a gamepad straight to the game.",
+    body: "A system service keeps the session running through UAC prompts and the Windows lock screen. It authenticates with a machine key at boot, so a PC is reachable as soon as it’s powered on, even with no monitor, keyboard or signed-in user.",
   },
   {
-    title: "Sharing with limits",
-    body: "Invite a friend or coworker into a session and decide whether they can watch, use a controller, type or move the mouse, and what they’re allowed to see.",
+    title: "Shared sessions",
+    body: "Invite a friend or coworker into a session and choose what they can see and whether they can use a controller, keyboard or mouse. A guest’s gamepad appears to Windows as a real controller, so they can play without touching the host’s keyboard.",
   },
 ];
 
+// A shorter list than the résumé, so the bullets stay level with the tour
+// beside them: the editor migration, permissions and the two Lambda changes.
+// Picked by position in surfboard.bullets, so recheck if those are reordered.
+const surfboardHomeBullets = [2, 3, 4, 5].map((i) => surfboard.bullets[i]);
+
 const timeline = [
-  { when: "2020", what: "Started electrical engineering at UVA" },
+  { when: "2020", what: "Started electrical engineering at UVA", href: "#education" },
   { when: "2021", what: "Joined Surfboard as a full stack developer", href: "#experience" },
-  { when: "2023", what: "Studied Japanese at Waseda, in Tokyo" },
+  { when: "2023", what: "Studied Japanese at Waseda, in Tokyo", href: "#education" },
   { when: "2024", what: "Graduated, after building a smart lock", href: "#hardware" },
   { when: "Jan 2026", what: "Co-founded Kaiwa", href: "#experience", now: true },
   { when: "Jul 2026", what: "Launched NimbleDesk", href: "#nimbledesk", now: true },
@@ -70,12 +79,12 @@ export default function Home() {
       <main id="main">
         <section className="hero wrap">
           <div className="hero-copy">
-            <h1>I build whole products, from circuit board to App&nbsp;Store.</h1>
+            <h1>I build whole products, from circuit boards to iOS&nbsp;apps.</h1>
             <div>
               <p className="lede">
                 I’m Rory, a software engineer. I’ve spent five years building Surfboard, a platform
-                for company boards. This year I also launched a remote desktop with its own streaming
-                engine, and a language app you practice by calling.
+                for company boards. This year I co-founded Kaiwa, a language app you practice by
+                calling, and launched NimbleDesk, a low-latency remote desktop app built for gaming.
               </p>
               <p className="actions">
                 <a className="button" href={`mailto:${person.email}`}>
@@ -108,12 +117,12 @@ export default function Home() {
             <h2>NimbleDesk puts your PC on any screen.</h2>
             <div>
               <p className="lede">
-                A peer-to-peer remote desktop that streams up to 4K at 120 fps, quick enough to play
-                games on. I founded it and I’m its only engineer, from the video encoder to the App
-                Store listing.
+                A peer-to-peer remote desktop app built for gaming, streaming up to 4K at 120 fps
+                with hardware encoding. I founded it and I’m its only engineer, from the video
+                encoder to the App Store listing.
               </p>
-              <p>
-                Live on Windows, iPhone, iPad and the web, with Android on the way.{" "}
+              <p className="platforms">
+                Live on Windows, iOS, Android and the web.
                 <Out href={nimbledesk.url}>{nimbledesk.label}</Out>
               </p>
             </div>
@@ -168,10 +177,10 @@ export default function Home() {
         <section id="experience" className="band">
           <div className="wrap section">
             <div className="split">
-              <h2>Five years at Daommo, two products.</h2>
+              <h2>Five years and two products at Daommo.</h2>
               <p className="lede">
-                I joined in June 2021, while still at university, to work on Surfboard. In January
-                2026 I became a co-founder as we started building for learners.
+                I started on Surfboard in June 2021, after my first year at UVA. In January 2026 I
+                became a co-founder as we started building for learners.
               </p>
             </div>
 
@@ -203,31 +212,14 @@ export default function Home() {
                   <Out href={surfboard.url}>{surfboard.label}</Out>
                 </p>
                 <p className="role-lede">
-                  Where companies run their boards: meetings, approvals, votes and investor
-                  updates. I’m the largest contributor to both the frontend and backend, with about
-                  1,460 merged pull requests.
+                  Where companies run their boards: meetings, resolutions, eSignatures and investor
+                  updates. I’m the largest contributor to both the frontend and backend, with 1,462
+                  merged pull requests.
                 </p>
                 <ul>
-                  <li>
-                    Built eSignatures end to end, from placing and assigning fields to detecting
-                    them on the page automatically.
-                  </li>
-                  <li>
-                    Replaced the document editor across the stack, moving from Quill to Slate and
-                    adding tables, slash commands, comments and version history.
-                  </li>
-                  <li>
-                    Built granular permissions and sharing: roles, groups, secure links, and
-                    access by board and by document.
-                  </li>
-                  <li>
-                    Built meetings with timed agendas, votes on minutes and calendar invites with
-                    RSVPs, alongside Stripe, QuickBooks and Slack integrations.
-                  </li>
-                  <li>
-                    Made the APIs about 8x faster by retuning Lambda memory, and cut CloudFormation
-                    resources from 486 to 121 with deploys about 2.5x faster.
-                  </li>
+                  {surfboardHomeBullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
                 </ul>
               </div>
               <SurfboardTour />
@@ -239,53 +231,53 @@ export default function Home() {
           <h2>Smaller projects</h2>
           <div className="project-grid">
             <article className="project-card">
-              <Image src={tcgsanctum} alt="TCGSanctum’s deck page, listing tournament decks with the cost to finish each one" sizes="(max-width: 640px) 94vw, 600px" />
+              <Image src={lexaro} alt="Lexaro, a dictionary that lets you look up anything: a word, a phrase or a whole sentence" sizes={projectSizes} quality={90} />
               <div className="project-card-body">
-                <h3>TCGSanctum</h3>
+                <h3>Lexaro</h3>
                 <p>
-                  A home for Pokémon card collections. Photograph a binder page and a vision model I
-                  fine-tuned identifies the cards, right in the browser. It follows daily prices and
-                  tournament results, then suggests decks you’re close to finishing.
+                  A dictionary for what a translation leaves out. Look up a word, phrase or whole
+                  sentence and it explains the tone, slang and social context behind it, breaking
+                  sentences down piece by piece. Every result has a follow-up chat for anything still
+                  unclear.
                 </p>
-                <Out href="https://www.tcgsanctum.com">tcgsanctum.com</Out>
+                <Out href="https://lexaro.app">lexaro.app</Out>
               </div>
             </article>
             <article className="project-card">
-              <Image src={holocron} alt="The Holocron, a wall of Star Wars comic covers with owned issues in color" sizes="(max-width: 640px) 94vw, 600px" />
-              <div className="project-card-body">
-                <h3>The Holocron</h3>
-                <p>
-                  My Star Wars comic collection, set against the full run of every series. The ones I
-                  own are in color and the rest wait in gray.
-                </p>
-                <Out href="https://holocron.rorygudka.com">holocron.rorygudka.com</Out>
-              </div>
-            </article>
-            <article className="project-card">
-              <Image src={glenfinnan} alt="Glenfinnan Horses home page, with horses grazing in front of autumn trees" sizes="(max-width: 640px) 94vw, 600px" />
+              <Image src={glenfinnan} alt="Glenfinnan Horses: well-mannered horses, raised on a family farm in Central Virginia" sizes={projectSizes} quality={90} />
               <div className="project-card-body">
                 <h3>Glenfinnan Horses</h3>
                 <p>
-                  Freelance work for a horse farm in Virginia, with an admin portal for running
-                  listings and inquiries.
+                  Freelance work for a horse farm in Virginia, which has helped them sell four horses
+                  so far. The site has an admin portal for publishing listings with photos and videos,
+                  and a contact form that sends inquiries straight to their inbox.
                 </p>
                 <Out href="https://www.glenfinnan-horses.com">glenfinnan-horses.com</Out>
               </div>
             </article>
             <article className="project-card">
-              <div className="project-card-type" aria-hidden="true">
-                <span>dictionary</span>
-                <span>辞書</span>
-                <span>diccionario</span>
-                <span>dictionnaire</span>
-              </div>
+              <Image src={tcgsanctum} alt="TCGSanctum logo beside a fan of Venusaur, Charizard and Blastoise cards" sizes={projectSizes} quality={90} />
               <div className="project-card-body">
-                <h3>Uni-Dictionary</h3>
+                <h3>TCGSanctum</h3>
                 <p>
-                  Looks up words, phrases and whole sentences between any two languages, and explains
-                  how the options differ. Being rebuilt for release.
+                  A home for Pokémon card collections. I fine-tuned a vision model so you can scan
+                  entire binder pages into your collection, right in the browser. It tracks daily card
+                  prices, suggests decks you’re close to finishing and lets you browse friends’
+                  collections.
                 </p>
-                <Out href="https://uni-dictionary.com">uni-dictionary.com</Out>
+                <Out href="https://www.tcgsanctum.com">tcgsanctum.com</Out>
+              </div>
+            </article>
+            <article className="project-card">
+              <Image src={holocron} alt="The Holocron: a Star Wars comic collection" sizes={projectSizes} quality={90} />
+              <div className="project-card-body">
+                <h3>The Holocron</h3>
+                <p>
+                  My Star Wars comic collection, checked against every series ever published, spanning
+                  over 2,000 issues and 5,500 covers across Canon and Legends. It turns the gaps in
+                  series I’ve started into a want list I can check while browsing shops.
+                </p>
+                <Out href="https://holocron.rorygudka.com">holocron.rorygudka.com</Out>
               </div>
             </article>
           </div>
@@ -295,9 +287,9 @@ export default function Home() {
           <div className="wrap split">
             <h2>My degree is in electrical engineering.</h2>
             <p className="lede">
-              This is a smart lock that fits over the deadbolt you already have. It began as my
-              capstone at the University of Virginia, and I kept going. Here’s the second version,
-              starting with its control board.
+              For my capstone at the University of Virginia, I built a smart lock that fits over the
+              deadbolt you already have. I kept working on it after graduating. Here’s the second
+              version, starting with its control board.
             </p>
           </div>
           <LockTour />
@@ -313,7 +305,7 @@ export default function Home() {
                 ))}
               </dl>
             </div>
-            <div>
+            <div id="education">
               <h3>Education</h3>
               <ul className="schools">
                 {education.map((e) => (

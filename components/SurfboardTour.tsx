@@ -48,7 +48,7 @@ const steps: Step[] = [
     name: "Platform",
     url: "sb-cdk · cdk deploy",
     label:
-      "Before and after: APIs about 8 times faster, 486 CloudFormation resources down to 121, deploys about 2.5 times faster",
+      "Before and after: APIs about 6 times faster, 486 CloudFormation resources down to 121, deploys about 2.5 times faster",
     Visual: Platform,
   },
 ];
@@ -525,8 +525,8 @@ function Platform() {
     {
       title: "API response time",
       before: "1x",
-      after: "8x faster",
-      ratio: 1 / 8,
+      after: "6x faster",
+      ratio: 1 / 6,
     },
     {
       title: "CloudFormation resources",

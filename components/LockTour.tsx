@@ -30,7 +30,7 @@ const CHAPTERS = [
 ];
 
 const INTRO =
-  "I redrew the control board around a single chip that does both the radio and the thinking. It’s 77.5 by 43.5 mm, with every part on one side so it can be soldered by hand.";
+  "I drew the control board around an nRF52832, a single chip that runs both the firmware and the radio. It’s 77.5 by 43.5 mm, with every part on one side so it can be soldered by hand.";
 
 /**
  * Labels the scene draws over itself. They live in their own component because they move with
@@ -442,7 +442,7 @@ export default function LockTour() {
       body: (playing ? null : chosen?.body) ?? INTRO,
       after: (
         <p className="lock-hint lock-live">
-          Drag to turn it, and tap a label or any part to see what it is.
+          Drag to turn it, and tap any label or part to see what it is.
         </p>
       ),
     },
@@ -471,7 +471,7 @@ export default function LockTour() {
     },
     {
       title: "It fits over the deadbolt you have",
-      body: "The lock sits over the thumb-turn on the inside of the door, held on with tape, so there’s nothing to drill and the key still works outside. The wall unit hangs nearby on USB power. It hears your phone over Wi‑Fi, or over Bluetooth while you set it up, and passes commands to the lock over a low-power radio.",
+      body: "The lock mounts over the thumb-turn on the inside of the door, so there’s nothing to drill and the key still works outside. The wall unit hangs nearby on USB power. It hears your phone over Wi‑Fi, or over Bluetooth while you set it up, and passes encrypted commands to the lock over a low-power radio.",
       after: (
         <>
           <p className="lock-hint lock-live">

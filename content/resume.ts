@@ -22,13 +22,13 @@ export const surfboard: Job = {
   url: "https://www.surfboard.team",
   label: "surfboard.team",
   bullets: [
-    "Largest contributor by commits to both the frontend and backend, with about 1,460 merged pull requests on a TypeScript and serverless AWS platform for running company boards.",
-    "Built eSignatures end to end: placing and assigning fields, signing, detecting fields automatically and using native PDF form fields.",
-    "Replaced the document editor across the stack, moving stored content from Quill to Slate and adding tables, slash commands, comments and version history.",
-    "Built granular permissions and sharing: roles, groups, secure links and access at both board and document level.",
-    "Consolidated the Lambda APIs, cutting CloudFormation resources from 486 to 121 and making deploys about 2.5x faster, then moved the infrastructure to CDK v2.",
-    "Migrated the web app from React to Next.js, and later to React 19 and Next.js 15.",
-    "Integrated Stripe billing, QuickBooks, Slack, and calendar invites with RSVPs, and built an assistant that drafts meetings and minutes.",
+    "Largest contributor to both the frontend and backend of a Next.js and AWS board management platform, with 1,462 merged pull requests.",
+    "Built core features including eSignatures, resolutions, meetings and surveys, and integrated Stripe billing, QuickBooks, Slack and calendar invites with RSVPs.",
+    "Migrated the rich text editor from Quill to Slate, converting all stored content and adding tables, slash commands, inline comments and version history.",
+    "Built the user, group and role-based permissions system controlling access to each board and document, plus secure links for sharing documents outside the platform.",
+    "Diagnosed CPU-starved Lambda APIs and retuned their memory allocation, which also sets their CPU, making API responses about 6x faster.",
+    "Cut deploy times about 2.5x by consolidating the Lambda APIs from 486 CloudFormation resources to 121, and bundling time by 83% with a parallel esbuild pipeline.",
+    "Migrated the web app from client-side React to Next.js, later to Next.js 15 and React 19, and lazy-loaded dialogs and other on-demand UI to cut the bundle by about 40%.",
   ],
 };
 
@@ -38,11 +38,11 @@ export const kaiwa: Job = {
   url: "https://www.joinkaiwa.com",
   label: "joinkaiwa.com",
   bullets: [
-    "Sole developer of a language app where learners call or text an AI conversation partner, then practice vocabulary and grammar daily. Covers six languages on the web, with an iOS build.",
-    "Built live voice over WebRTC and server-proxied streams, with three interchangeable speech providers behind one interface.",
-    "Metered voice usage on the server with single-use session grants, so a client can’t alter a paid session or under-report it.",
-    "Designed a folder-based curriculum format holding 467 units and more than 2,200 quizzes, so a new language ships without code changes.",
-    "Before Kaiwa, built AscertainAI, a study platform that turned a student’s own files into sessions, quizzes and flashcards.",
+    "Sole developer of a language learning app where learners call or message an AI conversation partner and practice daily vocabulary and grammar.",
+    "Built real-time voice calls on OpenAI, Gemini and Amazon Nova, selected per call by the server, over direct WebRTC or server-proxied WebSockets.",
+    "Implemented server-authoritative voice metering that reads usage from the provider over a server-side connection, with single-use grants so the client can’t define a paid session.",
+    "Built a curriculum generation pipeline that produced 467 units, 1,936 vocabulary levels and 2,252 grammar levels across six languages.",
+    "Developed a Bayesian placement model to estimate learner proficiency levels, and a spaced-repetition scheduler for vocabulary and grammar review.",
   ],
 };
 
@@ -52,10 +52,10 @@ export const nimbledesk: Job = {
   url: "https://www.nimble-desk.com",
   label: "nimble-desk.com",
   bullets: [
-    "Designed, built and launched a peer-to-peer remote desktop as the only engineer: Windows host, web client and App Store app, with Android on the way.",
+    "Designed, built and launched a peer-to-peer remote desktop app as the sole engineer, with a Windows host and clients for iOS, Android and web.",
     "Built the C++ streaming host on GStreamer and WebRTC, with hardware-encoded H.265 and H.264 up to 4K at 120 fps and its own congestion control, pacing and loss recovery.",
-    "Built a benchmark that runs the real host and client through simulated networks, and used it to replace the original transport. Median capture-to-screen time is 21 ms on a simulated local network.",
-    "Added virtual monitors, virtual game controllers, custom touch layouts, and guest access with separate view, controller, keyboard and mouse permissions.",
+    "Built a benchmark that runs the real host and client through simulated networks, and used it to replace the original transport, reaching a 21 ms median capture-to-screen time on a simulated local network.",
+    "Added virtual monitors, virtual game controllers, custom touch layouts and guest access with separate view, controller, keyboard and mouse permissions.",
   ],
 };
 
