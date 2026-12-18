@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import PrintButton from "@/components/PrintButton";
 import {
   education,
   freelance,
@@ -43,7 +42,11 @@ export default function Resume() {
         <Link href="/" className="wordmark">
           {person.name}
         </Link>
-        <PrintButton />
+        {/* A saved copy, so everyone gets the same one-page layout whatever their browser.
+            Run `npm run resume:pdf` after changing the résumé to refresh it. */}
+        <a className="button" href="/Rory-Gudka-Resume.pdf" download>
+          Download PDF
+        </a>
       </header>
       <main className="cv">
         <header className="cv-head">
@@ -51,8 +54,15 @@ export default function Resume() {
           <p>
             <a href={`mailto:${person.email}`}>{person.email}</a>
             <a href={`https://www.${person.site}`}>{person.site}</a>
-            <a href={person.github}>github.com/RoryGudka</a>
-            <a href={person.linkedin}>LinkedIn</a>
+            {/* Printed copies can't be clicked, so they show the address instead of the label. */}
+            <a href={person.github}>
+              <span className="cv-screen">GitHub</span>
+              <span className="cv-print">{person.github.replace("https://", "")}</span>
+            </a>
+            <a href={person.linkedin}>
+              <span className="cv-screen">LinkedIn</span>
+              <span className="cv-print">{person.linkedin.replace("https://www.", "")}</span>
+            </a>
           </p>
         </header>
 
@@ -61,10 +71,13 @@ export default function Resume() {
           <h3>Daommo, Inc.</h3>
           <Role job={kaiwa} />
           <Role job={surfboard} />
-          <h3>Gudka Ventures LLC</h3>
-          <Role job={nimbledesk} />
           <h3>Independent</h3>
           <Role job={freelance} />
+        </section>
+
+        <section>
+          <h2>Projects</h2>
+          <Role job={nimbledesk} />
         </section>
 
         <section>

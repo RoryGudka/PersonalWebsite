@@ -5,7 +5,7 @@ export const person = {
   email: "rory.gudka@gmail.com",
   site: "rorygudka.com",
   github: "https://github.com/RoryGudka",
-  linkedin: "https://www.linkedin.com/in/rory-gudka-125490200/",
+  linkedin: "https://www.linkedin.com/in/RoryGudka",
 };
 
 export type Job = {
@@ -18,7 +18,7 @@ export type Job = {
 
 export const surfboard: Job = {
   title: "Full Stack Developer, Surfboard",
-  dates: "June 2021 – Present",
+  dates: "June 2021 – January 2026",
   url: "https://www.surfboard.team",
   label: "surfboard.team",
   bullets: [
@@ -28,7 +28,6 @@ export const surfboard: Job = {
     "Built the user, group and role-based permissions system controlling access to each board and document, plus secure links for sharing documents outside the platform.",
     "Diagnosed CPU-starved Lambda APIs and retuned their memory allocation, which also sets their CPU, making API responses about 6x faster.",
     "Cut deploy times about 2.5x by consolidating the Lambda APIs from 486 CloudFormation resources to 121, and bundling time by 83% with a parallel esbuild pipeline.",
-    "Migrated the web app from client-side React to Next.js, later to Next.js 15 and React 19, and lazy-loaded dialogs and other on-demand UI to cut the bundle by about 40%.",
   ],
 };
 
@@ -47,8 +46,9 @@ export const kaiwa: Job = {
 };
 
 export const nimbledesk: Job = {
-  title: "Founder & Engineer, NimbleDesk",
-  dates: "July 2026 – Present",
+  // A side project, so the résumé lists it under Projects rather than Experience.
+  title: "NimbleDesk",
+  dates: "2026",
   url: "https://www.nimble-desk.com",
   label: "nimble-desk.com",
   bullets: [
